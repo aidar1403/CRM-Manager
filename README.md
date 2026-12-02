@@ -33,49 +33,6 @@ Student Name: [Kalysbekov Aidar]
 11. **Input Validation** – Validate email format, empty fields, and numeric IDs.
 12. **Error Handling** – Graceful handling of IO exceptions, invalid input, and missing files.
 
-##  Algorithms & Data Structures
-
-| Component | Data Structure / Algorithm | Rationale |
-
-| Client Storage (in memory) | `ArrayList<Client>` | Dynamic sizing, efficient iteration for search/display. |
-| Client Search by ID | Linear Search (O(n)) | Simple to implement; acceptable for small to medium datasets (<1000 clients). |
-| ID Generation | Auto-increment (`nextId`) | Ensures unique, sequential IDs without database. |
-| Interaction Storage | `List<String>` inside `Client` | Direct association with client, easy to add/display. |
-| CSV Parsing | Line-by-line reading with `BufferedReader` | Memory-efficient for large files; simple `split(",")` for basic format. |
-| Data Persistence | Java Serialization (`ObjectOutputStream`) | Built-in mechanism; restores full object state including interactions. |
-
-##  Test Cases & Expected Outputs
-
-| Function | Sample Input | Expected Output |
-
-| **Add Client** | Name: John, Email: john@mail.com | `Client added! ID: 1` |
-| **Invalid Email** | Email: wrong-email | ` Invalid email. Please enter a valid email.` |
-| **View All** | (after adding) | List of clients with IDs, names, companies |
-| **Find by ID** | ID: 1 | Shows full client details + interaction count |
-| **Update Client** | New name: Johnny | `Client updated successfully!` |
-| **Delete Client** | ID: 1, confirm 'y' | `Client deleted successfully!` |
-| **Add Interaction** | Note: "Called about invoice" | `Interaction added successfully!` |
-| **Statistics** | (after data) | Total clients, total interactions, average |
-| **Export CSV** | Filename: backup | ` Exported 3 clients to data/backup.csv` |
-| **Import CSV** | Filename: backup | ` Imported 3 clients from data/backup.csv` |
-
-##  Project Structure
-
-src/com/crm/
-├── Main.java # Entry point
-├── model/
-│ ├── Person.java # Abstract parent class (name, email, phone)
-│ └── Client.java # Child class (id, company, interactions)
-├── service/
-│ └── CRMService.java # CRUD operations, interaction management
-├── storage/
-│ ├── FileStorage.java # Save/load using serialization (.dat)
-│ └── CsvExporter.java # Export to / import from CSV
-└── ui/
-└── ConsoleUI.java # Menu-driven console interface
-
-## Bonus Features Implemented
-
  Authentication and User Roles (+10 bonus points)
  
 - **Login system** with username/password
